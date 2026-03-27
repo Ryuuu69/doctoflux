@@ -2,6 +2,7 @@
 
 import { TopBar } from "./top-bar";
 import { BottomNav } from "./bottom-nav";
+import { DesktopNav } from "./desktop-nav";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
@@ -18,8 +19,11 @@ export function MobileLayout({
 }: MobileLayoutProps) {
   return (
     <div className="min-h-screen bg-background">
-      {!hideTopBar && <TopBar {...topBarProps} />}
-      <main className="pb-24 lg:pb-8 max-w-2xl mx-auto">{children}</main>
+      <DesktopNav />
+      <div className="lg:pl-60">
+        {!hideTopBar && <TopBar {...topBarProps} />}
+        <main className="pb-24 lg:pb-8 max-w-2xl mx-auto">{children}</main>
+      </div>
       {!hideBottomNav && <BottomNav />}
     </div>
   );

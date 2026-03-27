@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Home, Map, ArrowLeftRight, User } from "lucide-react";
+import { Home, Map, ArrowLeftRight, LogIn } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { href: "/home", icon: Home, label: "Accueil" },
   { href: "/map", icon: Map, label: "Carte" },
   { href: "/alternatives", icon: ArrowLeftRight, label: "Alternatives" },
-  { href: "/dashboard/professional", icon: User, label: "Pro" },
+  { href: "/portal", icon: LogIn, label: "Portail" },
 ];
 
 export function BottomNav() {
@@ -27,6 +27,7 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive ? "page" : undefined}
               className="relative flex flex-col items-center gap-0.5 px-3 py-1.5 min-w-[60px]"
             >
               <div className="relative">

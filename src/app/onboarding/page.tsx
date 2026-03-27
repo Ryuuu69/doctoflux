@@ -47,10 +47,11 @@ export default function OnboardingPage() {
       {/* Skip button */}
       <div className="flex justify-end p-5">
         {step < STEPS.length - 1 && (
-          <Link href="/home">
-            <button className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer">
-              Passer
-            </button>
+          <Link
+            href="/home"
+            className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+          >
+            Passer
           </Link>
         )}
       </div>

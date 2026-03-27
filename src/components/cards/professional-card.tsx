@@ -1,5 +1,3 @@
-"use client";
-
 import { Card } from "@/components/ui/card";
 import { CrowdBadge, StatusBadge, DutyBadge } from "@/components/ui/badge";
 import { Gauge } from "@/components/ui/gauge";

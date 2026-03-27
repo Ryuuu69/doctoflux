@@ -36,7 +36,14 @@ export function Gauge({
   const heights = { sm: "h-1.5", md: "h-2.5", lg: "h-4" };
 
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div
+      className={cn("space-y-1.5", className)}
+      role="progressbar"
+      aria-valuenow={percentage}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={`Affluence : ${getCrowdLabel(level)} — ${percentage}%`}
+    >
       {showLabel && (
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-text-secondary">
@@ -80,7 +87,14 @@ export function CircularGauge({ level, occupancyRate, className }: CircularGauge
   const offset = circumference - (percentage / 100) * circumference;
 
   return (
-    <div className={cn("relative inline-flex items-center justify-center", className)}>
+    <div
+      className={cn("relative inline-flex items-center justify-center", className)}
+      role="progressbar"
+      aria-valuenow={percentage}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={`Taux de remplissage : ${getCrowdLabel(level)} — ${percentage}%`}
+    >
       <svg width="120" height="120" viewBox="0 0 120 120">
         <circle
           cx="60"

@@ -168,24 +168,28 @@ export default function ProfessionalDashboardPage() {
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <button
+              <Button
+                variant="outline"
+                size="icon"
                 onClick={() => adjustWaitTime(-5)}
-                className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center hover:bg-border-light transition-colors cursor-pointer"
+                aria-label="Réduire le temps d'attente de 5 minutes"
               >
-                <Minus size={16} className="text-text-primary" />
-              </button>
+                <Minus size={16} />
+              </Button>
               <span className="text-2xl font-bold text-text-primary w-16 text-center">
                 {waitTime}
                 <span className="text-xs font-medium text-text-secondary ml-0.5">
                   min
                 </span>
               </span>
-              <button
+              <Button
+                variant="outline"
+                size="icon"
                 onClick={() => adjustWaitTime(5)}
-                className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center hover:bg-border-light transition-colors cursor-pointer"
+                aria-label="Augmenter le temps d'attente de 5 minutes"
               >
-                <Plus size={16} className="text-text-primary" />
-              </button>
+                <Plus size={16} />
+              </Button>
             </div>
           </div>
         </Card>

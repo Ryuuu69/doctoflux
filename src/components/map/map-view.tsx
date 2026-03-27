@@ -94,11 +94,6 @@ function MapViewInner({ structures, onPinClick, selectedId, className }: MapView
 
   return (
     <div className={cn("w-full h-full", className)}>
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        crossOrigin=""
-      />
       <MapContainer
         center={center}
         zoom={14}

@@ -4,18 +4,16 @@ import { useState, useMemo } from "react";
 import { MobileLayout } from "@/components/layout/mobile-layout";
 import { SearchInput } from "@/components/ui/input";
 import { Chip } from "@/components/ui/chip";
-import { ToggleGroup } from "@/components/ui/toggle-group";
 import { ProfessionalCard } from "@/components/cards/professional-card";
 import { AlternativeCard } from "@/components/cards/alternative-card";
 import { MOCK_STRUCTURES, FILTER_CATEGORIES } from "@/lib/constants";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Map } from "lucide-react";
+import Link from "next/link";
 
 export default function HomePage() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [viewMode, setViewMode] = useState<"map" | "list">("list");
-
   const filteredStructures = useMemo(() => {
     return MOCK_STRUCTURES.filter((s) => {
       const matchesCategory =
@@ -45,12 +43,18 @@ export default function HomePage() {
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        {/* Section title + toggle */}
+        {/* Section title + map link */}
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-text-primary">
             Autour de vous
           </h2>
-          <ToggleGroup value={viewMode} onChange={setViewMode} />
+          <Link
+            href="/map"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+          >
+            <Map size={16} />
+            Voir la carte
+          </Link>
         </div>
 
         {/* Filter chips */}
@@ -66,44 +70,30 @@ export default function HomePage() {
         </div>
 
         {/* Results */}
-        {viewMode === "list" ? (
-          <motion.div
-            className="space-y-3"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              visible: { transition: { staggerChildren: 0.05 } },
-            }}
-          >
-            {openStructures.length > 0 ? (
-              openStructures.map((structure) => (
-                <motion.div
-                  key={structure.id}
-                  variants={{
-                    hidden: { opacity: 0, y: 12 },
-                    visible: { opacity: 1, y: 0 },
-                  }}
-                >
-                  <ProfessionalCard structure={structure} />
-                </motion.div>
-              ))
-            ) : (
-              <EmptyState />
-            )}
-          </motion.div>
-        ) : (
-          <div className="rounded-[var(--radius-card)] overflow-hidden h-[400px] bg-background border border-border-light flex items-center justify-center">
-            <div className="text-center text-text-secondary">
-              <p className="text-sm">Carte interactive</p>
-              <p className="text-xs mt-1">
-                Accédez à la{" "}
-                <a href="/map" className="text-primary font-medium underline">
-                  vue carte complète
-                </a>
-              </p>
-            </div>
-          </div>
-        )}
+        <motion.div
+          className="space-y-3"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            visible: { transition: { staggerChildren: 0.05 } },
+          }}
+        >
+          {openStructures.length > 0 ? (
+            openStructures.map((structure) => (
+              <motion.div
+                key={structure.id}
+                variants={{
+                  hidden: { opacity: 0, y: 12 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                <ProfessionalCard structure={structure} />
+              </motion.div>
+            ))
+          ) : (
+            <EmptyState />
+          )}
+        </motion.div>
 
         {/* Alternatives section */}
         {alternatives.length > 0 && (
