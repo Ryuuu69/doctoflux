@@ -1,0 +1,10 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install dependencies",
+			"type": "shell",
+			"command": "npm install lucide-react framer-motion recharts clsx tailwind-merge class-variance-authority react-leaflet leaflet @types/leaflet"
+		}
+	]
+}
